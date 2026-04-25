@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TranslatePro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">⬡</span>
+        <span class="logo-text">TranslatePro</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="historyBtn" title="Translation History" aria-label="History">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </button>
+        <button class="btn-icon" id="settingsBtn" title="Settings" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+        </button>
+        <button class="btn-icon" id="themeBtn" title="Toggle Theme" aria-label="Toggle dark/light mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+
+    <div class="hero-label">Instant Neural Translation · 100+ Languages · Free</div>
+
+    <!-- Language bar -->
+    <div class="lang-bar">
+      <div class="lang-select-wrap">
+        <select id="sourceLang" class="lang-select" aria-label="Source language">
+          <option value="auto">Detect Language</option>
+        </select>
+        <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <button class="swap-btn" id="swapBtn" title="Swap languages" aria-label="Swap languages">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+
+      <div class="lang-select-wrap">
+        <select id="targetLang" class="lang-select" aria-label="Target language"></select>
+        <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+
+    <!-- Translation panels -->
+    <div class="panels">
+
+      <!-- Source panel -->
+      <div class="panel panel-source">
+        <div class="panel-header">
+          <span class="panel-label" id="sourceLangLabel">Source Text</span>
+          <div class="panel-actions">
+            <span class="char-count" id="charCount">0 / 5000</span>
+            <button class="action-btn" id="clearBtn" title="Clear text" aria-label="Clear source text">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <textarea
+          id="sourceText"
+          class="text-area"
+          placeholder="Type or paste your text here…"
+          maxlength="5000"
+          aria-label="Source text input"
+          spellcheck="true"
+        ></textarea>
+        <div class="panel-footer">
+          <div class="detected-lang" id="detectedLang"></div>
+          <button class="translate-btn" id="translateBtn">
+            <span class="btn-text">Translate</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result panel -->
+      <div class="panel panel-result">
+        <div class="panel-header">
+          <span class="panel-label" id="targetLangLabel">Translation</span>
+          <div class="panel-actions">
+            <button class="action-btn" id="speakBtn" title="Listen to translation" aria-label="Speak translation" style="display:none">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <button class="action-btn" id="copyBtn" title="Copy translation" aria-label="Copy translated text">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="result-area" id="resultArea" aria-live="polite" aria-label="Translation result">
+          <div class="result-placeholder">
+            <div class="placeholder-grid">
+              <span></span><span></span><span></span>
+              <span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p>Translation appears here</p>
+          </div>
+        </div>
+        <div class="panel-footer result-footer">
+          <div class="copy-toast" id="copyToast">Copied!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Error message -->
+    <div class="error-banner" id="errorBanner" role="alert"></div>
+
+  </main>
+
+  <!-- History Drawer -->
+  <aside class="drawer" id="historyDrawer" aria-label="Translation history" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">History</h2>
+      <button class="btn-icon" id="closeHistoryBtn" aria-label="Close history">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-content" id="historyList">
+      <div class="empty-state">No translations yet</div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn-outline-danger" id="clearHistoryBtn">Clear History</button>
+    </div>
+  </aside>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="settingsTitle">Settings</h2>
+        <button class="btn-icon" id="closeSettingsBtn" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+
+        <div class="form-group">
+          <label class="form-label" for="backendUrl">Backend URL</label>
+          <input
+            type="url"
+            id="backendUrl"
+            class="form-input"
+            placeholder="http://localhost:3001"
+            autocomplete="off"
+          />
+          <p class="form-hint">URL where the Node.js backend server is running.</p>
+        </div>
+
+        <div class="info-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p>TranslatePro uses the <strong>MyMemory API</strong> — completely free, no API key required. Free tier includes up to 10,000 characters/day.</p>
+        </div>
+
+        <div class="save-status" id="saveStatus"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelSettingsBtn">Cancel</button>
+        <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
